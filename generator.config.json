@@ -1,0 +1,37 @@
+{
+  "id_name": "data-qa",
+  "action": "createAndUpdate",
+  "paths": ["./src"],
+  "space_replacer": "_._",
+  "rules": [
+    {
+      "tag": "a",
+      "pattern": "${fileName}_link_${attr:href}_id:${attr:id}"
+    },
+    {
+      "tag": ["input", "CustomInput"],
+      "pattern": "${componentName|fileName}_${tagName}_${attr:name}_${uuid}"
+    },
+    {
+      "tag": "CustomComponent",
+      "pattern": "${componentName | fileName}_${tagName}_${attr:customProp}_${uuid}"
+    },
+    {
+      "tag": "CustomButton",
+      "pattern": "${componentName}_${tagName | CustomOnClick}_${attr:onClick}_${uuid}"
+    },
+    {
+      "tag": "ButtonWrapper",
+      "pattern": "${componentName}_${tagName}_${attr:onClick}_wrapper",
+      "id_name": "dataQa"
+    },
+    {
+      "tag": "button",
+      "pattern": "${componentName | fileName}_button_${attr:key | attr:onClick | attr:type | attr:to | childrenText}"
+    },
+    {
+      "tag": "Modal.Title",
+      "pattern": "${componentName}"
+    }
+  ]
+}
